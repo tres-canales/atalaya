@@ -1,6 +1,6 @@
 # Atalaya
 
-Página estática con las cifras de Kilometraje Real y El Banco de la Plaza: suscriptores, vistas, horas de reproducción, retención y lo que se mueve en su nicho. Con la página abierta, las cifras se leen de nuevo cada minuto.
+Página estática con las cifras de Kilometraje Real: suscriptores, vistas, horas de reproducción, retención y lo que se mueve en su nicho. Con la página abierta, las cifras se leen de nuevo cada minuto.
 
 ## Cómo funciona
 

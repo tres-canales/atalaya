@@ -550,7 +550,7 @@ h2 { font-weight: 600; }
 .rotulo { font-size: 1.125rem; letter-spacing: -0.02em; }
 
 /* ---------- Hoy: los dos canales ---------- */
-.insignias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); column-gap: 1.25rem; }
+.insignias { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(8, auto); column-gap: 1.25rem; }
 .insignia {
   display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 1.5rem;
   min-width: 0; padding: clamp(1.5rem, 2.6vw, 2.25rem); background: var(--superficie); border-radius: var(--radio);
