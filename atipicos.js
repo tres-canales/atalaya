@@ -6,7 +6,7 @@
 
 const FUENTE_ATI = VIGIA + '/atipicos';
 const CADA_ATI_MS = 10 * 60000;
-const GRUPOS_ATI = [['top', 'Los 10 mayores'], ['kr', 'Autos'], ['bdp', 'Relatos']];
+const GRUPOS_ATI = [['top', 'Los 10 mayores'], ['kr', 'Autos']];
 // Palabras que no dicen de qué trata un video: no cuentan como tema repetido.
 const COMUNES_ATI = new Set(('para como esta este esto estos estas pero porque sobre entre desde hasta cuando donde quien quienes cual cuales todo toda todos todas '
   + 'nada nadie algo otro otra otros otras mismo misma solo sola sido fue fueron eran tiene tienen hacer hizo hace puede pueden asi aqui alla '
@@ -17,9 +17,9 @@ const COMUNES_ATI = new Set(('para como esta este esto estos estas pero porque s
   + 'minutos horas sabe saben cada rico rica ricos pobre pobres explica explicacion explicados explicadas resumen '
   + 'ella ellos tenia tenian saber sabia sabian vio vieron dijo dijeron').split(' '));
 
-// Los nichos de referencia de cada canal (kr_ref, bdp_ref) cuentan con su canal.
+// Los nichos de referencia del canal (kr_ref) cuentan con su canal.
 function claveDeNicho(ni) {
-  return String(ni).indexOf('kr_') === 0 ? 'kr' : String(ni).indexOf('bdp_') === 0 ? 'bdp' : 'ref';
+  return String(ni).indexOf('kr_') === 0 ? 'kr' : 'ref';
 }
 
 function palabrasDe(texto) {
@@ -75,7 +75,6 @@ function pintarAtipicos() {
   a.familias = {};
   for (const n of a.nichos || []) a.familias[n.id] = n.nombre;
   a.familias.kr_ref = 'Canales de referencia de autos';
-  a.familias.bdp_ref = 'Canales de referencia de relatos';
   const c = a.criterios || {};
   const r = a.resumen || {};
   const partes = ['Videos de canales con menos de ' + fmt(c.maxSubs || 50000) + ' suscriptores que van ' + fmt(c.veces || 5)

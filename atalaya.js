@@ -1,9 +1,10 @@
-// Atalaya: lee las cifras de Kilometraje Real y El Banco de la Plaza que
+// Atalaya: lee las cifras de Kilometraje Real que
 // entrega Atalaya Vigía (Cloud Run) y las dibuja. Sin dependencias. Todo
 // texto que viene de YouTube entra al documento como texto, nunca como HTML.
 'use strict';
 
-// Atalaya Vigía, versión 12 (Cloud Run, proyecto prod-canales-gcp).
+// Atalaya Vigía, versión 13 (Cloud Run, proyecto prod-canales-gcp). Desde el
+// 01/12/2026 vigila solo Kilometraje Real: El Banco de la Plaza se retiró.
 const VIGIA = 'https://vigia-593964998100.us-east1.run.app';
 // Vigía lee YouTube como mucho cada 45 s; el panel cambia cada 10 minutos.
 const CADA_MS = 60000;
@@ -16,7 +17,6 @@ const DIA = 86400000;
 // y fija el color de cada serie.
 const CANALES = [
   { id: 'UCNxn2eOfVDo8lwp0BCR_-VQ', clave: 'kr', nombre: 'Kilometraje Real', corto: 'Kilometraje' },
-  { id: 'UCO988qGZH9ApN8vCq91aenQ', clave: 'bdp', nombre: 'El Banco de la Plaza', corto: 'El Banco' },
 ];
 const PERIODOS = {
   '24h': { nombre: '24 horas', cubos: 24, unidad: 'hora' },
@@ -499,8 +499,8 @@ function pintarResumen(m) {
     return;
   }
   const total = sumar(vistas), subs = sumar(netos);
-  partes.push(conMayuscula(ventana) + ', los dos canales sumaron ', crear('strong', null, cuantos(total, 'vista', 'vistas')));
-  partes.push(subs > 0 ? [' y ', crear('strong', null, cuantos(subs, 'suscriptor nuevo', 'suscriptores nuevos'))] : subs < 0 ? [' y perdieron ', crear('strong', null, cuantos(-subs, 'suscriptor', 'suscriptores'))] : ', sin cambio de suscriptores');
+  partes.push(conMayuscula(ventana) + ', Kilometraje Real sumó ', crear('strong', null, cuantos(total, 'vista', 'vistas')));
+  partes.push(subs > 0 ? [' y ', crear('strong', null, cuantos(subs, 'suscriptor nuevo', 'suscriptores nuevos'))] : subs < 0 ? [' y perdió ', crear('strong', null, cuantos(-subs, 'suscriptor', 'suscriptores'))] : ', sin cambio de suscriptores');
   const lider = m.videos.filter((v) => m.h24[v.id] > 0).sort((a, b) => m.h24[b.id] - m.h24[a.id])[0];
   if (lider) partes.push('. Lo que más empuja: ', enlaceExterno(lider.url, '«' + lider.titulo + '»'), ', de ' + m.canales[lider.ci].nombre + ', con ' + cuantos(m.h24[lider.id], 'vista', 'vistas') + '.');
   else partes.push('.');
@@ -508,7 +508,7 @@ function pintarResumen(m) {
 }
 function conMayuscula(texto) { return texto.charAt(0).toUpperCase() + texto.slice(1); }
 
-/* ---------- Hoy: los dos canales ---------- */
+/* ---------- Hoy: el canal ---------- */
 
 function medidor(nodo, valor, meta, rotulo, pie) {
   const pct = Math.min(100, (100 * valor) / meta);
@@ -1326,7 +1326,6 @@ function pintarTendencias(m, forzar) {
   $('#tend-nota').textContent = notas[estado.tend] + (leido ? ' ' + conPunto('Se lee cada hora; última lectura, ' + fechaConHora.format(leido)) : '');
 
   const barra = [];
-  if (estado.tend === 'ref') barra.push(filtroDe('Nicho', 'tend-canal', [['', 'Los dos'], ['kr_ref', 'Autos'], ['bdp_ref', 'Relatos']], estado.tendCanal));
   if (estado.tend === 'yt') {
     barra.push(filtroDe('Formato', 'tend-formato', [['', 'Todos'], ['largo', 'Largos'], ['short', 'Shorts']], estado.tendFormato));
     barra.push(filtroDe('Categorías', 'tend-sin', [['', 'Todas'], ['1', 'Sin música ni videojuegos']], estado.tendSin));

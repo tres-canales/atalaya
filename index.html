@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atalaya</title>
-<meta name="description" content="Kilometraje Real y El Banco de la Plaza: suscriptores, vistas, horas de reproducción y lo que se mueve en su nicho, leído de YouTube cada minuto.">
+<meta name="description" content="Kilometraje Real: suscriptores, vistas, horas de reproducción y lo que se mueve en su nicho, leído de YouTube cada minuto.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https://i.ytimg.com https://yt3.ggpht.com https://yt3.googleusercontent.com; connect-src https://vigia-593964998100.us-east1.run.app https://raw.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Atalaya">
-<meta property="og:description" content="Kilometraje Real y El Banco de la Plaza, leídos de YouTube cada minuto.">
+<meta property="og:description" content="Kilometraje Real, leído de YouTube cada minuto.">
 <meta property="og:image" content="https://tres-canales.github.io/atalaya/iconos/portada.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,7 +37,6 @@
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path fill="currentColor" d="M2 22 9 2h6l7 20h-4.2L12 5.5 6.2 22z"/>
       <rect x="9.3" y="14.5" width="2.4" height="2.4" class="marca-kr"/>
-      <rect x="12.3" y="14.5" width="2.4" height="2.4" class="marca-bdp"/>
     </svg>
     Atalaya
   </a>
@@ -96,35 +95,6 @@
           <a data-campo="canal" href="https://www.youtube.com/@kilometrajereal" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
           <a class="solo-dueno" href="https://studio.youtube.com/channel/UCNxn2eOfVDo8lwp0BCR_-VQ" target="_blank" rel="noopener noreferrer">YouTube Studio</a>
           <a class="solo-dueno" href="https://studio.youtube.com/channel/UCNxn2eOfVDo8lwp0BCR_-VQ/comments/inbox" target="_blank" rel="noopener noreferrer">Comentarios</a>
-        </p>
-      </article>
-
-      <article class="insignia insignia-bdp" data-serie="bdp" data-canal="UCO988qGZH9ApN8vCq91aenQ" aria-labelledby="bdp-nombre">
-        <header class="ins-cab">
-          <a class="ins-logo" data-campo="canal" href="https://www.youtube.com/@elbancodelaplaza" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img data-campo="logo" alt="" width="64" height="64" referrerpolicy="no-referrer" hidden></a>
-          <div>
-            <h2 class="ins-nombre" id="bdp-nombre"><a data-campo="canal" href="https://www.youtube.com/@elbancodelaplaza" target="_blank" rel="noopener noreferrer">El Banco de la Plaza</a></h2>
-            <p class="ins-lema">@elbancodelaplaza</p>
-          </div>
-        </header>
-        <div class="ins-subs">
-          <p class="ins-rotulo">Suscriptores</p>
-          <p class="ins-cifra" data-campo="subs">–</p>
-          <p class="ins-delta" data-campo="subs-delta"></p>
-        </div>
-        <p class="ins-aviso" data-campo="aviso" role="status"></p>
-        <div class="ins-metas">
-          <div class="meta" data-campo="meta-subs"></div>
-          <div class="meta" data-campo="meta-horas"></div>
-        </div>
-        <dl class="ins-datos" data-campo="datos"></dl>
-        <figure class="ins-dias" data-campo="dias" hidden><div class="ins-traza"></div><figcaption></figcaption></figure>
-        <div class="ins-ultimo" data-campo="ultimo"></div>
-        <p class="ins-enlaces">
-          <a href="#videos" data-filtro="1">Ver sus videos</a>
-          <a data-campo="canal" href="https://www.youtube.com/@elbancodelaplaza" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
-          <a class="solo-dueno" href="https://studio.youtube.com/channel/UCO988qGZH9ApN8vCq91aenQ" target="_blank" rel="noopener noreferrer">YouTube Studio</a>
-          <a class="solo-dueno" href="https://studio.youtube.com/channel/UCO988qGZH9ApN8vCq91aenQ/comments/inbox" target="_blank" rel="noopener noreferrer">Comentarios</a>
         </p>
       </article>
     </div>
@@ -214,12 +184,11 @@
         <p class="grafica-nota" id="videos-nota"></p>
       </div>
       <div class="filtros">
-        <fieldset class="filtro">
+        <fieldset class="filtro" hidden>
           <legend>Canal</legend>
           <div class="segmentos" id="filtro-canal">
-            <label><input type="radio" name="canal" value="" checked><span>Los dos</span></label>
+            <label><input type="radio" name="canal" value="" checked><span>Todos</span></label>
             <label><input type="radio" name="canal" value="0"><span>Kilometraje Real</span></label>
-            <label><input type="radio" name="canal" value="1"><span>El Banco de la Plaza</span></label>
           </div>
         </fieldset>
         <fieldset class="filtro">
@@ -272,7 +241,7 @@
   <section class="vista" data-vista="radar" id="radar" aria-labelledby="radar-titulo" hidden>
     <div class="vista-cab">
       <h1 id="radar-titulo">Radar</h1>
-      <p class="grafica-nota">Lo que pasa alrededor de los dos canales: videos que despegan en canales chicos del nicho, lo que se mueve en YouTube y en Google, y el interés por cada familia de temas.</p>
+      <p class="grafica-nota">Lo que pasa alrededor del canal: videos que despegan en canales chicos del nicho, lo que se mueve en YouTube y en Google, y el interés por cada familia de temas.</p>
       <nav class="radar-indice" aria-label="Partes del radar"><a href="#atipicos">Atípicos</a><a href="#tendencias">Tendencias</a><a href="#nichos">Nichos</a><a href="#comentarios">Comentarios</a></nav>
     </div>
 
@@ -325,7 +294,7 @@
 <footer class="pie">
   <section>
     <h2>Cómo se lee</h2>
-    <p>Atalaya muestra las cifras de Kilometraje Real y El Banco de la Plaza. Las públicas se leen de YouTube cada minuto con esta página abierta, y Vigía registra cada 10 minutos lo que cambió. Las horas de reproducción, la retención y las cifras por día salen de YouTube Analytics, con permiso de solo lectura y 2 o 3 días de atraso. Se conservan como máximo 30 días.</p>
+    <p>Atalaya muestra las cifras de Kilometraje Real. Las públicas se leen de YouTube cada minuto con esta página abierta, y Vigía registra cada 10 minutos lo que cambió. Las horas de reproducción, la retención y las cifras por día salen de YouTube Analytics, con permiso de solo lectura y 2 o 3 días de atraso. Se conservan como máximo 30 días.</p>
     <p>El radar se lee cada hora (tendencias) y cada mañana (nichos a las 6 y atípicos a las 7, hora de Santo Domingo). Las búsquedas en alza vienen del RSS público de Google Trends.</p>
   </section>
   <section>
